@@ -17,9 +17,11 @@
 - 前：10回中0回
 - 後：10回中0回
 
-後の10回とも、見出しは「久保田 弘」、合計金額は ￥782,080、一覧は ORD-0061 から始まった。
+後の10回とも、見出しは「久保田 弘」、合計金額は ￥782,080、一覧は ORD-0061 から始まった。この手順は #1 と同じで、#1 の修正が無いコードでは10回中10回起きる（`tasks/1/verification.md`）。
 
 直接の呼び出しは、前は lint を通っていた。後は、足した2か所ともエラーになった。
+
+`eslint.config.js` の変更は、計画どおり人が入れた（この検証の前の、別のコミット）。実装の担当は触っていない。
 
 ## 証拠
 
@@ -37,4 +39,4 @@ src/pages/SettingsPage.tsx
 
 `pnpm typecheck`・`pnpm lint`・`pnpm check:feature-map`・`pnpm build` は通った。
 
-確かめていないこと：`window.fetch` や `globalThis.fetch` と書いた呼び出し（この lint の規則では止まらない）。`src/components/` に足した場合。
+確かめていないこと：`window.fetch` や `globalThis.fetch` と書いた呼び出し（この lint の規則では止まらない）。`import * as` でまとめて取り込んだ呼び出し。`src/components/` に足した場合。
